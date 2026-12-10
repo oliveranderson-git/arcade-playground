@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #10131c;
+  --panel: #191e2a;
+  --panel-light: #202737;
+  --line: #2b3344;
+  --text: #f3f5fb;
+  --muted: #9ba5b8;
+  --cyan: #66e4d2;
+  --pink: #ff91bb;
+  --yellow: #ffd166;
+  --purple: #b7a0ff;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { min-width: 320px; min-height: 100vh; margin: 0; color: var(--text); background: radial-gradient(ellipse at 50% -18%, #26344b 0, var(--bg) 57%); }
+button { color: inherit; font: inherit; }
+.topbar { height: 72px; padding: 0 max(24px, calc((100% - 1040px) / 2)); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.07); }
+.brand { display: inline-flex; gap: 10px; align-items: center; color: var(--text); text-decoration: none; font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; letter-spacing: .07em; }
+.brand-mark { display: grid; width: 29px; height: 29px; place-items: center; color: #10131c; background: var(--cyan); border-radius: 8px; font: 700 17px 'Space Grotesk', sans-serif; }
+.top-note, footer { color: var(--muted); font: 12px 'DM Mono', monospace; }
+main { width: min(100% - 40px, 920px); margin: 0 auto; }
+.hero { padding: 58px 0 31px; text-align: center; }
+.eyebrow { margin: 0 0 14px; color: var(--cyan); font: 11px 'DM Mono', monospace; letter-spacing: .18em; }
+h1 { margin: 0; font-size: clamp(36px, 6vw, 58px); line-height: 1.05; letter-spacing: -.055em; }
+h1 span { color: var(--cyan); }
+.intro { margin: 15px 0 0; color: var(--muted); font-size: 15px; }
+.game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.game-card { min-height: 90px; padding: 17px 18px; display: flex; align-items: center; gap: 15px; text-align: left; background: rgba(25,30,42,.88); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; transition: transform .16s ease, border-color .16s ease, background .16s ease; }
+.game-card:hover, .game-card:focus-visible { transform: translateY(-2px); background: var(--panel-light); outline: none; }
+.game-card:focus-visible, .action:focus-visible, .cell:focus-visible, .memory-card:focus-visible, .reaction-button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.card-cyan:hover { border-color: var(--cyan); }.card-pink:hover { border-color: var(--pink); }.card-yellow:hover { border-color: var(--yellow); }.card-purple:hover { border-color: var(--purple); }
+.card-icon { width: 47px; height: 47px; flex: 0 0 47px; display: grid; place-items: center; border-radius: 12px; font-size: 24px; font-weight: 700; }
+.card-cyan .card-icon { color: var(--cyan); background: #193937; }.card-pink .card-icon { color: var(--pink); background: #3a2533; }.card-yellow .card-icon { color: var(--yellow); background: #393323; }.card-purple .card-icon { color: var(--purple); background: #302942; }
+.card-copy { display: grid; gap: 4px; }.card-copy strong { font-size: 15px; }.card-copy small { color: var(--muted); font-size: 12px; }
+.play-arrow { margin-left: auto; color: var(--muted); font-size: 19px; }
+.game-area { min-height: 330px; margin: 25px 0 45px; padding: 24px; display: grid; place-items: center; background: rgba(25,30,42,.62); border: 1px solid var(--line); border-radius: 18px; }
+.empty-state { text-align: center; color: var(--muted); }.empty-state span { font-size: 36px; }.empty-state p { margin: 12px 0 0; font-size: 14px; }
+.game-panel { width: min(100%, 440px); text-align: center; }
+.game-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.game-heading h2 { margin: 0; font-size: 20px; letter-spacing: -.03em; }
+.action { padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel-light); cursor: pointer; font-size: 12px; }.action:hover { border-color: var(--cyan); }
+.status { min-height: 25px; margin: 10px 0 15px; color: var(--muted); font-size: 14px; }
+.tic-board { width: min(100%, 300px); margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cell { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-light); cursor: pointer; color: var(--cyan); font-size: clamp(35px, 10vw, 52px); font-weight: 700; }.cell:nth-child(even) { color: var(--pink); }.cell:disabled { cursor: default; }
+.memory-board { display: grid; grid-template-columns: repeat(4, minmax(48px, 1fr)); gap: 9px; }
+.memory-card { aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 11px; background: var(--panel-light); cursor: pointer; font-size: clamp(22px, 6vw, 30px); transition: transform .15s, background .15s; }.memory-card:hover:not(:disabled) { transform: scale(1.04); }.memory-card.is-open, .memory-card.is-matched { border-color: var(--pink); background: #392637; }.memory-card:disabled { cursor: default; }
+.reaction-button { width: min(100%, 330px); min-height: 160px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel-light); color: var(--purple); font-size: 21px; font-weight: 700; cursor: pointer; }.reaction-button.is-ready { color: #10131c; background: var(--cyan); border-color: var(--cyan); }.reaction-button.is-waiting { color: var(--yellow); }
+.snake-wrap { position: relative; width: min(100%, 360px); margin: 0 auto; }.snake-canvas { display: block; width: 100%; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 12px; background: #111722; image-rendering: pixelated; }.snake-controls { display: flex; justify-content: center; gap: 9px; margin-top: 12px; }
+footer { width: min(100% - 40px, 920px); margin: 0 auto; padding: 0 0 26px; display: flex; justify-content: space-between; gap: 15px; }
+@media (max-width: 620px) { .topbar { height: 62px; padding: 0 18px; }.top-note { max-width: 145px; text-align: right; line-height: 1.5; } main { width: min(100% - 28px, 920px); }.hero { padding: 44px 0 25px; }.game-grid { gap: 9px; }.game-card { min-height: 82px; padding: 12px 10px; gap: 10px; }.card-icon { width: 39px; height: 39px; flex-basis: 39px; font-size: 20px; }.card-copy strong { font-size: 13px; }.card-copy small { font-size: 10px; }.play-arrow { font-size: 15px; }.game-area { min-height: 310px; padding: 16px 12px; }.game-heading h2 { font-size: 18px; } footer { width: min(100% - 28px, 920px); font-size: 10px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }

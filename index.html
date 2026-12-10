@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="A tiny arcade of original browser games: Snake, Memory Match, Tic-Tac-Toe, and Reaction Rush.">
+  <title>Pixel Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Pixel Arcade home"><span class="brand-mark">P</span> PIXEL ARCADE</a>
+    <span class="top-note">Four quick games. All in your browser.</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">THE MINI GAME COLLECTION</p>
+      <h1 id="page-title">Pick your <span>next game.</span></h1>
+      <p class="intro">Take a break, beat your best, and pass the controller.</p>
+    </section>
+
+    <section class="game-grid" aria-label="Choose a game">
+      <button class="game-card card-cyan" type="button" data-game="snake">
+        <span class="card-icon" aria-hidden="true">↗</span><span class="card-copy"><strong>Snake</strong><small>Eat. Grow. Don't crash.</small></span><span class="play-arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="game-card card-pink" type="button" data-game="memory">
+        <span class="card-icon" aria-hidden="true">▦</span><span class="card-copy"><strong>Memory Match</strong><small>Find all eight pairs.</small></span><span class="play-arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="game-card card-yellow" type="button" data-game="tic-tac-toe">
+        <span class="card-icon" aria-hidden="true">×○</span><span class="card-copy"><strong>Tic-Tac-Toe</strong><small>Challenge a friend.</small></span><span class="play-arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="game-card card-purple" type="button" data-game="reaction">
+        <span class="card-icon" aria-hidden="true">⚡</span><span class="card-copy"><strong>Reaction Rush</strong><small>How fast are you?</small></span><span class="play-arrow" aria-hidden="true">→</span>
+      </button>
+    </section>
+
+    <section id="game-area" class="game-area" aria-live="polite" aria-label="Game area">
+      <div class="empty-state"><span aria-hidden="true">🎮</span><p>Choose a game above to jump in.</p></div>
+    </section>
+  </main>
+
+  <footer><span>Made for fun, made to be forked.</span><span>← → ↑ ↓ or WASD in Snake</span></footer>
+</body>
+</html>
